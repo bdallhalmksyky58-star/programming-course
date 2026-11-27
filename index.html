@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>كورس برمجة | المكسيكي الجاحد</title>
+<title>كورس برمجة | المكسيكي</title>
 <style>
   :root{
     --bg:#0b0f17;
@@ -237,12 +237,15 @@
   <div class="bar">
     <div class="logo">&lt;/&gt; كورس برمجة</div>
     <nav>
-      <a href="#lesson1">الأساسيات</a>
-      <a href="#lesson2">أنواع البرمجة</a>
-      <a href="#lesson3">طريق الاحتراف</a>
+      <a href="#lesson1">المقدمة</a>
+      <a href="#lesson2">الأساسيات</a>
+      <a href="#lesson3">المصفوفات</a>
+      <a href="#lesson4">الدوال</a>
+      <a href="#lesson5">أنواع البرمجة</a>
+      <a href="#lesson6">الاحتراف</a>
       <a href="#exercises">التمارين</a>
     </nav>
-    <div class="progress-label" id="progressLabel">0 من 12</div>
+    <div class="progress-label" id="progressLabel">0 من 17</div>
     <div class="progress-wrap"><div class="progress" id="progressBar"></div></div>
   </div>
 </header>
@@ -253,14 +256,79 @@
     <div class="badge">كورس مكتوب 100% • من غير فيديو</div>
     <h1>اتعلم <span>البرمجة</span> من الصفر<br>لحد ما تبقى محترف</h1>
     <p>أساسيات البرمجة، أنواعها، وطريق الاحتراف، كل ده مكتوب وبأمثلة حقيقية، وفي الآخر اختبارات وتمارين كود بتتصحح لوحدها.</p>
-    <div class="author">تأليف: المكسيكي الجاحد</div>
+    <div class="author">تأليف: المكسيكي</div>
     <a class="cta" href="#lesson1">ابدأ الكورس 🚀</a>
   </div>
 
-  <!-- الدرس الأول -->
+  <!-- مقدمة -->
   <section id="lesson1">
     <div class="sec-head">
       <div class="sec-num">1</div>
+      <h2>مقدمة: فرونت إند وباك إند</h2>
+    </div>
+
+    <div class="card">
+      <p>قبل ما تكتب أول سطر كود، لازم تعرف إن أي موقع أو تطبيق بيتقسم لجزئين. فهم التقسيم ده هيريحك في اختيار اللغة اللي تبدأ بيها.</p>
+    </div>
+
+    <div class="grid">
+      <div class="type-card">
+        <div class="icon">🎨</div>
+        <h4>الفرونت إند (Front-end)</h4>
+        <p>الجزء اللي المستخدم بيشوفه ويلمسه: الأزرار والألوان والصفحات والقوائم. بيشتغل جوه المتصفح أو الموبايل.</p>
+        <p style="margin-top:8px"><b>لغاته:</b> HTML للهيكل، CSS للشكل، JavaScript للحركة والتفاعل. وأطرها المشهورة React وVue.</p>
+      </div>
+      <div class="type-card">
+        <div class="icon">⚙️</div>
+        <h4>الباك إند (Back-end)</h4>
+        <p>الجزء اللي ورا الستارة: السيرفر وقاعدة البيانات وتسجيل الدخول والدفع. المستخدم مش بيشوفه بس كل حاجة بتعتمد عليه.</p>
+        <p style="margin-top:8px"><b>لغاته:</b> Python وJava وPHP وC# وNode.js (وده JavaScript على السيرفر). وقواعد البيانات زي MySQL وMongoDB.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>مثال: مطعم</h3>
+      <p>الفرونت إند هو صالة المطعم: الديكور والمنيو والجرسون. الباك إند هو المطبخ: الشيف والمخزن والحسابات. الزبون بيشوف الصالة بس، لكن من غير المطبخ مفيش أكل.</p>
+      <div class="tip"><b>الفولستاك (Full-stack):</b> اللي بيعرف الجزئين. الكورس ده هيبدأ بـ JavaScript لأنها بتشتغل في الاتنين.</div>
+    </div>
+
+    <div class="card">
+      <h3>ترتيب الكورس</h3>
+      <ul>
+        <li>1. المقدمة دي</li>
+        <li>2. أساسيات البرمجة: متغيرات وشروط وحلقات</li>
+        <li>3. المصفوفات (Arrays)</li>
+        <li>4. الدوال (Functions)</li>
+        <li>5. أنواع البرمجة</li>
+        <li>6. طريق الاحتراف ثم التمارين</li>
+      </ul>
+      <p>اللغات التانية زي Python هتيجي بعد ما تثبّت الأساسيات، لأن الأفكار واحدة في كل اللغات.</p>
+    </div>
+
+    <div class="quiz" data-item="q10">
+      <p class="q">س1: الجزء اللي المستخدم بيشوفه ويضغط عليه في الموقع اسمه؟</p>
+      <div class="opts">
+        <button class="opt" data-correct="1">الفرونت إند</button>
+        <button class="opt">الباك إند</button>
+        <button class="opt">قاعدة البيانات</button>
+      </div>
+      <p class="fb"></p>
+    </div>
+    <div class="quiz" data-item="q11">
+      <p class="q">س2: أي لغة من دول بتتعامل مع شكل الصفحة (الفرونت إند)؟</p>
+      <div class="opts">
+        <button class="opt">MySQL</button>
+        <button class="opt" data-correct="1">CSS</button>
+        <button class="opt">PHP</button>
+      </div>
+      <p class="fb"></p>
+    </div>
+  </section>
+
+  <!-- الدرس الأول -->
+  <section id="lesson2">
+    <div class="sec-head">
+      <div class="sec-num">2</div>
       <h2>أساسيات البرمجة</h2>
     </div>
 
@@ -315,18 +383,6 @@ for (let i = 1; i &lt;= 5; i++) {
 }</pre>
     </div>
 
-    <div class="card">
-      <h3>الدوال (Functions)</h3>
-      <p>الدالة قطعة كود ليها اسم، بتنفذ مهمة معينة لما تناديها. زي زرار: تدوس عليه فيشتغل. وهي أهم فكرة في الكورس ده كله لأن تمارينك كلها هتبقى دوال.</p>
-      <pre class="code">function greet(name) {
-  return "أهلاً يا " + name;
-}
-
-console.log(greet("بطل"));
-// النتيجة: أهلاً يا بطل</pre>
-      <div class="tip"><b>فكر فيها كده:</b> الدالة ماكينة، بتحط فيها مدخلات (parameters)، وبترجعلك نتيجة بكلمة <code class="inline">return</code>.</div>
-    </div>
-
     <div class="quiz" data-item="q1">
       <p class="q">س1: إيه الكلمة اللي بنستخدمها عشان نعمل متغير ثابت مش بيتغير؟</p>
       <div class="opts">
@@ -345,6 +401,83 @@ console.log(greet("بطل"));
       </div>
       <p class="fb"></p>
     </div>
+  </section>
+  <!-- المصفوفات -->
+  <section id="lesson3">
+    <div class="sec-head">
+      <div class="sec-num">3</div>
+      <h2>المصفوفات (Arrays)</h2>
+    </div>
+
+    <div class="card">
+      <h3>يعني إيه مصفوفة؟</h3>
+      <p>المصفوفة قائمة مرتبة بتخزن فيها كذا قيمة في متغير واحد. بدل ما تعمل 5 متغيرات لـ 5 أسماء، بتعمل مصفوفة واحدة. كل عنصر ليه رقم مكانه اسمه <b>index</b>، وبيبدأ من <b>صفر</b> مش من واحد.</p>
+      <pre class="code">let friends = ["علي", "سارة", "كريم"];
+
+console.log(friends[0]); // علي
+console.log(friends[2]); // كريم
+console.log(friends.length); // 3</pre>
+      <div class="tip"><b>مهم:</b> أول عنصر رقمه 0. وآخر عنصر رقمه <code class="inline">length - 1</code>.</div>
+    </div>
+
+    <div class="card">
+      <h3>إضافة وحذف عناصر</h3>
+      <pre class="code">let nums = [10, 20];
+
+nums.push(30);   // تضيف في الآخر: [10, 20, 30]
+nums.pop();      // تشيل الأخير: [10, 20]
+nums[0] = 99;    // تغيّر عنصر: [99, 20]</pre>
+    </div>
+
+    <div class="card">
+      <h3>المرور على المصفوفة بحلقة</h3>
+      <p>الحلقات اللي اتعلمتها بتتجوز مع المصفوفات عشان تعدّي على كل عنصر.</p>
+      <pre class="code">let fruits = ["تفاح", "موز", "برتقال"];
+
+for (let i = 0; i &lt; fruits.length; i++) {
+  console.log(fruits[i]);
+}</pre>
+    </div>
+
+    <div class="quiz" data-item="q12">
+      <p class="q">س1: في المصفوفة <code class="inline">["a","b","c"]</code>، إيه رقم (index) أول عنصر؟</p>
+      <div class="opts">
+        <button class="opt">1</button>
+        <button class="opt" data-correct="1">0</button>
+        <button class="opt">-1</button>
+      </div>
+      <p class="fb"></p>
+    </div>
+    <div class="quiz" data-item="q13">
+      <p class="q">س2: إيه الأمر اللي بيضيف عنصر في آخر المصفوفة؟</p>
+      <div class="opts">
+        <button class="opt">pop</button>
+        <button class="opt" data-correct="1">push</button>
+        <button class="opt">length</button>
+      </div>
+      <p class="fb"></p>
+    </div>
+  </section>
+
+  <!-- الدرس الأول -->
+  <section id="lesson4">
+    <div class="sec-head">
+      <div class="sec-num">4</div>
+      <h2>الدوال (Functions)</h2>
+    </div>
+
+    <div class="card">
+      <h3>الدوال (Functions)</h3>
+      <p>الدالة قطعة كود ليها اسم، بتنفذ مهمة معينة لما تناديها. زي زرار: تدوس عليه فيشتغل. وهي أهم فكرة في الكورس ده كله لأن تمارينك كلها هتبقى دوال.</p>
+      <pre class="code">function greet(name) {
+  return "أهلاً يا " + name;
+}
+
+console.log(greet("بطل"));
+// النتيجة: أهلاً يا بطل</pre>
+      <div class="tip"><b>فكر فيها كده:</b> الدالة ماكينة، بتحط فيها مدخلات (parameters)، وبترجعلك نتيجة بكلمة <code class="inline">return</code>.</div>
+    </div>
+
     <div class="quiz" data-item="q3">
       <p class="q">س3: الدالة بترجع النتيجة بكلمة إيه؟</p>
       <div class="opts">
@@ -357,9 +490,9 @@ console.log(greet("بطل"));
   </section>
 
   <!-- الدرس التاني -->
-  <section id="lesson2">
+  <section id="lesson5">
     <div class="sec-head">
-      <div class="sec-num">2</div>
+      <div class="sec-num">5</div>
       <h2>أنواع البرمجة</h2>
     </div>
 
@@ -401,7 +534,7 @@ console.log(greet("بطل"));
     </div>
 
     <div class="card" style="margin-top:16px">
-      <div class="tip"><b>نصيحة المكسيكي الجاحد:</b> متشتتش نفسك في كل حاجة. اختار مجال واحد يعجبك واعمق فيه، والباقي هيتعلم لوحده بعدين.</div>
+      <div class="tip"><b>نصيحة المكسيكي:</b> متشتتش نفسك في كل حاجة. اختار مجال واحد يعجبك واعمق فيه، والباقي هيتعلم لوحده بعدين.</div>
     </div>
 
     <div class="quiz" data-item="q4">
@@ -434,9 +567,9 @@ console.log(greet("بطل"));
   </section>
 
   <!-- الدرس التالت -->
-  <section id="lesson3">
+  <section id="lesson6">
     <div class="sec-head">
-      <div class="sec-num">3</div>
+      <div class="sec-num">6</div>
       <h2>إزاي تبقى مبرمج محترف؟</h2>
     </div>
 
@@ -524,7 +657,7 @@ console.log(greet("بطل"));
   <!-- التمارين -->
   <section id="exercises">
     <div class="sec-head">
-      <div class="sec-num">4</div>
+      <div class="sec-num">7</div>
       <h2>تمارين الكود، ورّيني شطارتك</h2>
     </div>
 
@@ -582,17 +715,32 @@ console.log(greet("بطل"));
       <button class="run">شغّل الكود ▶</button>
       <p class="fb"></p>
     </div>
+    <div class="exercise" data-item="ex4" data-fn="lastItem">
+      <h3>تمرين 4: آخر عنصر</h3>
+      <p>اكتب دالة اسمها <code class="inline">lastItem</code> بتاخد مصفوفة وترجع آخر عنصر فيها.</p>
+      <div class="tests-show">
+        <div class="tline"><span class="tcode">lastItem([1, 2, 3])</span> ← لازم ترجع <b>3</b></div>
+        <div class="tline"><span class="tcode">lastItem([9])</span> ← لازم ترجع <b>9</b></div>
+        <div class="tline"><span class="tcode">lastItem([5, 8, 1, 7])</span> ← لازم ترجع <b>7</b></div>
+      </div>
+      <textarea spellcheck="false" placeholder="function lastItem(arr) {
+  return arr[arr.length - 1];
+}"></textarea>
+      <p class="hint">تلميح: آخر عنصر رقمه <code class="inline">arr.length - 1</code></p>
+      <button class="run">شغّل الكود ▶</button>
+      <p class="fb"></p>
+    </div>
   </section>
 
   <div id="finish">
     <h2>🏆 خلصت الكورس كله!</h2>
-    <p>حليت كل الاختبارات وكل التمارين. مبروك يا أحسن مبرمج.<br>المكسيكي الجاحد فخور بيك 😎🔥</p>
+    <p>حليت كل الاختبارات وكل التمارين. مبروك يا أحسن مبرمج.<br>المكسيكي فخور بيك 😎🔥</p>
   </div>
 
 </main>
 
 <footer>
-  اتعمل بـ ❤️ وكوباية شاي • <b>كورس برمجة</b> • تأليف <b>المكسيكي الجاحد</b>
+  اتعمل بـ ❤️ وكوباية شاي • <b>كورس برمجة</b> • تأليف <b>المكسيكي</b>
 </footer>
 
 <script>
@@ -621,6 +769,11 @@ var EXERCISE_TESTS = {
     { args: [4], expect: true },
     { args: [7], expect: false },
     { args: [0], expect: true }
+  ],
+  ex4: [
+    { args: [[1, 2, 3]], expect: 3 },
+    { args: [[9]], expect: 9 },
+    { args: [[5, 8, 1, 7]], expect: 7 }
   ],
   ex3: [
     { args: [5, 9], expect: 9 },
@@ -662,7 +815,7 @@ function gradeCode(userCode, fnName, tests) {
 
 // ---------- التعامل مع الصفحة ----------
 if (typeof document !== "undefined") {
-  var TOTAL = 12;
+  var TOTAL = 17;
   var done = {};
   try {
     done = JSON.parse(localStorage.getItem("kb_progress") || "{}");
