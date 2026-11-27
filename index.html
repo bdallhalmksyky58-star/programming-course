@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كورس برمجة | المكسيكي الجاحد</title>
+<style>
+  :root{
+    --bg:#0b0f17;
+    --card:#131926;
+    --card2:#0f1521;
+    --line:#232c3d;
+    --text:#e8edf5;
+    --muted:#9aa7ba;
+    --purple:#8b5cf6;
+    --cyan:#22d3ee;
+    --green:#34d399;
+    --red:#f87171;
+    --gold:#fbbf24;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.9;
+  }
+  a{color:var(--cyan);text-decoration:none}
+
+  /* الهيدر */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(11,15,23,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .bar{
+    max-width:960px;margin:auto;
+    display:flex;align-items:center;gap:14px;
+    padding:12px 16px;flex-wrap:wrap;
+  }
+  .logo{
+    font-weight:800;font-size:20px;
+    background:linear-gradient(90deg,var(--purple),var(--cyan));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    white-space:nowrap;
+  }
+  nav{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+  nav a{
+    color:var(--muted);font-size:13px;
+    padding:5px 10px;border-radius:8px;
+  }
+  nav a:hover{color:var(--text);background:var(--card)}
+  .progress-wrap{
+    width:100%;height:6px;background:var(--card);
+    border-radius:99px;overflow:hidden;
+  }
+  .progress{
+    height:100%;width:0%;
+    background:linear-gradient(90deg,var(--purple),var(--cyan));
+    transition:width .4s;
+  }
+  .progress-label{font-size:12px;color:var(--muted);white-space:nowrap}
+
+  main{max-width:960px;margin:auto;padding:0 16px}
+
+  /* الهيرو */
+  .hero{
+    text-align:center;padding:70px 16px 50px;
+  }
+  .badge{
+    display:inline-block;font-size:13px;color:var(--cyan);
+    border:1px solid var(--cyan);border-radius:99px;
+    padding:4px 14px;margin-bottom:18px;
+  }
+  .hero h1{
+    font-size:clamp(28px,6vw,46px);font-weight:900;line-height:1.4;
+  }
+  .hero h1 span{
+    background:linear-gradient(90deg,var(--purple),var(--cyan));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p{color:var(--muted);max-width:600px;margin:16px auto 8px;font-size:17px}
+  .author{
+    margin-top:18px;font-size:15px;color:var(--gold);font-weight:700;
+  }
+  .hero .cta{
+    display:inline-block;margin-top:26px;
+    background:linear-gradient(90deg,var(--purple),var(--cyan));
+    color:#0b0f17;font-weight:800;font-size:16px;
+    padding:12px 30px;border-radius:12px;
+  }
+
+  /* الأقسام */
+  section{margin:40px 0}
+  .sec-head{
+    display:flex;align-items:center;gap:12px;margin-bottom:18px;
+  }
+  .sec-num{
+    min-width:44px;height:44px;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:900;font-size:19px;color:#0b0f17;
+    background:linear-gradient(135deg,var(--purple),var(--cyan));
+  }
+  .sec-head h2{font-size:24px;font-weight:800}
+  .card{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:16px;padding:22px;margin-bottom:16px;
+  }
+  .card h3{font-size:18px;margin-bottom:8px;color:var(--cyan)}
+  .card p,.card li{color:var(--text);font-size:15.5px}
+  .card ul{padding-right:22px;margin-top:6px}
+  .card li{margin-bottom:4px}
+  .tip{
+    background:var(--card2);border:1px dashed var(--purple);
+    border-radius:12px;padding:12px 16px;margin-top:12px;
+    font-size:14.5px;color:var(--muted);
+  }
+  .tip b{color:var(--purple)}
+
+  /* أكواد */
+  pre.code{
+    background:#070b12;border:1px solid var(--line);
+    border-radius:12px;padding:14px 16px;margin:12px 0;
+    direction:ltr;text-align:left;overflow-x:auto;
+    font-family:"Cascadia Code",Consolas,Menlo,monospace;
+    font-size:14px;color:#c8e6c9;white-space:pre;
+  }
+  code.inline{
+    background:#070b12;border:1px solid var(--line);
+    border-radius:6px;padding:1px 7px;
+    font-family:Consolas,Menlo,monospace;font-size:14px;
+    color:var(--cyan);direction:ltr;display:inline-block;
+  }
+
+  /* أنواع البرمجة جريد */
+  .grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:12px;
+  }
+  .type-card{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:16px;
+  }
+  .type-card .icon{font-size:26px;margin-bottom:6px}
+  .type-card h4{font-size:16px;margin-bottom:4px;color:var(--purple)}
+  .type-card p{font-size:14px;color:var(--muted)}
+
+  /* خطوات الطريق */
+  .step{display:flex;gap:14px;margin-bottom:14px}
+  .step-n{
+    min-width:34px;height:34px;border-radius:50%;
+    border:2px solid var(--cyan);color:var(--cyan);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;flex-shrink:0;
+  }
+  .step h4{font-size:16px}
+  .step p{font-size:14.5px;color:var(--muted)}
+
+  /* الاختبارات */
+  .quiz{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:16px;padding:20px;margin-bottom:16px;
+  }
+  .quiz .q{font-weight:700;font-size:16px;margin-bottom:12px}
+  .opts{display:flex;flex-direction:column;gap:8px}
+  .opt{
+    background:var(--card2);border:1px solid var(--line);
+    color:var(--text);text-align:right;font-size:15px;
+    padding:11px 14px;border-radius:10px;cursor:pointer;
+    font-family:inherit;transition:border .15s;
+  }
+  .opt:hover:not(:disabled){border-color:var(--purple)}
+  .opt:disabled{cursor:default;opacity:.85}
+  .opt.ok{border-color:var(--green);background:rgba(52,211,153,.12);color:var(--green);font-weight:700}
+  .opt.bad{border-color:var(--red);background:rgba(248,113,113,.12);color:var(--red)}
+  .fb{
+    margin-top:12px;font-size:15.5px;font-weight:700;min-height:28px;
+  }
+  .fb.win{color:var(--green)}
+  .fb.roast{color:var(--gold)}
+
+  /* التمارين */
+  .exercise{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:16px;padding:20px;margin-bottom:16px;
+  }
+  .exercise h3{color:var(--purple);font-size:18px;margin-bottom:6px}
+  .exercise p{font-size:15px}
+  textarea{
+    width:100%;min-height:130px;margin-top:12px;
+    background:#070b12;border:1px solid var(--line);
+    border-radius:12px;color:#c8e6c9;
+    font-family:Consolas,Menlo,monospace;font-size:14px;
+    padding:12px 14px;direction:ltr;text-align:left;
+    resize:vertical;
+  }
+  textarea:focus{outline:none;border-color:var(--cyan)}
+  .run{
+    margin-top:10px;border:none;cursor:pointer;
+    background:linear-gradient(90deg,var(--purple),var(--cyan));
+    color:#0b0f17;font-weight:800;font-size:15px;
+    padding:10px 26px;border-radius:10px;font-family:inherit;
+  }
+  .tests-show{margin-top:10px;font-size:14px;color:var(--muted)}
+  .tline{margin:3px 0}
+  .tcode{
+    direction:ltr;unicode-bidi:isolate;display:inline-block;
+    font-family:Consolas,Menlo,monospace;font-size:13px;
+    background:#070b12;border:1px solid var(--line);
+    border-radius:6px;padding:0 8px;color:var(--cyan);
+  }
+  .tline b{color:var(--green)}
+  .hint{font-size:13.5px;color:var(--muted);margin-top:6px}
+
+  /* النهاية */
+  #finish{
+    display:none;text-align:center;
+    background:linear-gradient(135deg,rgba(139,92,246,.15),rgba(34,211,238,.15));
+    border:1px solid var(--purple);
+    border-radius:18px;padding:34px 20px;margin:40px 0;
+  }
+  #finish h2{font-size:26px;margin-bottom:8px}
+  #finish p{color:var(--muted)}
+
+  footer{
+    text-align:center;color:var(--muted);font-size:13.5px;
+    padding:30px 16px;border-top:1px solid var(--line);margin-top:30px;
+  }
+  footer b{color:var(--gold)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <div class="logo">&lt;/&gt; كورس برمجة</div>
+    <nav>
+      <a href="#lesson1">الأساسيات</a>
+      <a href="#lesson2">أنواع البرمجة</a>
+      <a href="#lesson3">طريق الاحتراف</a>
+      <a href="#exercises">التمارين</a>
+    </nav>
+    <div class="progress-label" id="progressLabel">0 من 12</div>
+    <div class="progress-wrap"><div class="progress" id="progressBar"></div></div>
+  </div>
+</header>
+
+<main>
+
+  <div class="hero">
+    <div class="badge">كورس مكتوب 100% • من غير فيديو</div>
+    <h1>اتعلم <span>البرمجة</span> من الصفر<br>لحد ما تبقى محترف</h1>
+    <p>أساسيات البرمجة، أنواعها، وطريق الاحتراف، كل ده مكتوب وبأمثلة حقيقية، وفي الآخر اختبارات وتمارين كود بتتصحح لوحدها.</p>
+    <div class="author">تأليف: المكسيكي الجاحد</div>
+    <a class="cta" href="#lesson1">ابدأ الكورس 🚀</a>
+  </div>
+
+  <!-- الدرس الأول -->
+  <section id="lesson1">
+    <div class="sec-head">
+      <div class="sec-num">1</div>
+      <h2>أساسيات البرمجة</h2>
+    </div>
+
+    <div class="card">
+      <h3>يعني إيه برمجة أصلاً؟</h3>
+      <p>البرمجة هي إنك تدي أوامر للكمبيوتر بلغة هو يفهمها، عشان ينفذ اللي انت عايزه. زي ما بتديل واحد وصفة أكلة خطوة بخطوة، البرنامج هو وصفة مكتوبة للكمبيوتر. واللغات دي كتير: JavaScript وPython وJava وC++ وغيرهم، وكلهم بيتبعوا نفس الأفكار الأساسية اللي هتتعلمها هنا.</p>
+    </div>
+
+    <div class="card">
+      <h3>المتغيرات (Variables)</h3>
+      <p>المتغير هو صندوق بتحط فيه قيمة وبتسميه، عشان تستخدمها بعدين. في JavaScript بنستخدم <code class="inline">let</code> للحاجة اللي ممكن تتغير، و<code class="inline">const</code> للحاجة الثابتة.</p>
+      <pre class="code">// متغير نصي
+let name = "المكسيكي";
+// متغير رقمي
+let age = 19;
+// ثابت مش بيتغير
+const country = "مصر";
+
+// كده غيّرنا قيمة المتغير
+age = 20;</pre>
+      <div class="tip"><b>قاعدة:</b> سمّي المتغير اسم له معنى. بدل <code class="inline">x</code> خليه <code class="inline">playerScore</code> مثلاً.</div>
+    </div>
+
+    <div class="card">
+      <h3>أنواع البيانات</h3>
+      <ul>
+        <li><b>نص (String):</b> أي كلام بين علامتي تنصيص زي <code class="inline">"أهلا"</code></li>
+        <li><b>رقم (Number):</b> زي <code class="inline">42</code> أو <code class="inline">3.14</code></li>
+        <li><b>منطقي (Boolean):</b> يا <code class="inline">true</code> يا <code class="inline">false</code></li>
+        <li><b>مصفوفة (Array):</b> قائمة حاجات زي <code class="inline">[1, 2, 3]</code></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>الشروط (if / else)</h3>
+      <p>الشرط بيخلي البرنامج ياخد قرار: لو حاجة معينة حصلت، اعمل كذا، ولو ماحصلتش، اعمل حاجة تانية.</p>
+      <pre class="code">let score = 85;
+
+if (score &gt;= 50) {
+  console.log("ناجح ✅");
+} else {
+  console.log("ساقط ❌");
+}</pre>
+    </div>
+
+    <div class="card">
+      <h3>الحلقات (Loops)</h3>
+      <p>لو عايز تكرر حاجة 100 مرة، مش هتكتبها 100 سطر. الحلقة بتعمل التكرار ده لوحدها.</p>
+      <pre class="code">// بتطبع الأرقام من 1 لـ 5
+for (let i = 1; i &lt;= 5; i++) {
+  console.log(i);
+}</pre>
+    </div>
+
+    <div class="card">
+      <h3>الدوال (Functions)</h3>
+      <p>الدالة قطعة كود ليها اسم، بتنفذ مهمة معينة لما تناديها. زي زرار: تدوس عليه فيشتغل. وهي أهم فكرة في الكورس ده كله لأن تمارينك كلها هتبقى دوال.</p>
+      <pre class="code">function greet(name) {
+  return "أهلاً يا " + name;
+}
+
+console.log(greet("بطل"));
+// النتيجة: أهلاً يا بطل</pre>
+      <div class="tip"><b>فكر فيها كده:</b> الدالة ماكينة، بتحط فيها مدخلات (parameters)، وبترجعلك نتيجة بكلمة <code class="inline">return</code>.</div>
+    </div>
+
+    <div class="quiz" data-item="q1">
+      <p class="q">س1: إيه الكلمة اللي بنستخدمها عشان نعمل متغير ثابت مش بيتغير؟</p>
+      <div class="opts">
+        <button class="opt">let</button>
+        <button class="opt" data-correct="1">const</button>
+        <button class="opt">var99</button>
+      </div>
+      <p class="fb"></p>
+    </div>
+    <div class="quiz" data-item="q2">
+      <p class="q">س2: لو عايز تكرر أمر 10 مرات، إيه الأداة المناسبة؟</p>
+      <div class="opts">
+        <button class="opt">الشرط if</button>
+        <button class="opt" data-correct="1">الحلقة for</button>
+        <button class="opt">المتغير const</button>
+      </div>
+      <p class="fb"></p>
+    </div>
+    <div class="quiz" data-item="q3">
+      <p class="q">س3: الدالة بترجع النتيجة بكلمة إيه؟</p>
+      <div class="opts">
+        <button class="opt">give</button>
+        <button class="opt">print</button>
+        <button class="opt" data-correct="1">return</button>
+      </div>
+      <p class="fb"></p>
+    </div>
+  </section>
+
+  <!-- الدرس التاني -->
+  <section id="lesson2">
+    <div class="sec-head">
+      <div class="sec-num">2</div>
+      <h2>أنواع البرمجة</h2>
+    </div>
+
+    <div class="card">
+      <p>البرمجة مش حاجة واحدة، دي مجالات كتير، وكل مجال له أدواته ولغاته. دي أشهر الأنواع:</p>
+    </div>
+
+    <div class="grid">
+      <div class="type-card">
+        <div class="icon">🌐</div>
+        <h4>تطوير الويب</h4>
+        <p>بناء المواقع والمنصات (زي المنصة اللي انت قاعد عليها دلوقتي). Front-end للشكل بـ HTML وCSS وJavaScript، وBack-end للسيرفر بـ Node.js أو Python.</p>
+      </div>
+      <div class="type-card">
+        <div class="icon">📱</div>
+        <h4>تطبيقات الموبايل</h4>
+        <p>تطبيقات أندرويد وآيفون. بـ Kotlin أو Swift، أو Flutter اللي بيكتب مرة واحدة للاتنين.</p>
+      </div>
+      <div class="type-card">
+        <div class="icon">🖥️</div>
+        <h4>برامج الديسكتوب</h4>
+        <p>برامج بتشتغل على ويندوز وماك ولينكس، زي برامج المونتاج. غالباً بـ C# أو C++ أو Python.</p>
+      </div>
+      <div class="type-card">
+        <div class="icon">🎮</div>
+        <h4>تطوير الألعاب</h4>
+        <p>ألعاب كمبيوتر وموبايل بمحركات زي Unity (بلغة C#) وUnreal (بلغة C++).</p>
+      </div>
+      <div class="type-card">
+        <div class="icon">🤖</div>
+        <h4>الذكاء الاصطناعي</h4>
+        <p>برامج بتتعلم من البيانات: شات بوتات، تعرف على الصور، توصيات. اللغة الأشهر هنا Python.</p>
+      </div>
+      <div class="type-card">
+        <div class="icon">🔌</div>
+        <h4>الأنظمة المدمجة</h4>
+        <p>برمجة الأجهزة نفسها: الروبوتات، الساعات الذكية، دوائر Arduino. غالباً بـ C وC++.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="tip"><b>نصيحة المكسيكي الجاحد:</b> متشتتش نفسك في كل حاجة. اختار مجال واحد يعجبك واعمق فيه، والباقي هيتعلم لوحده بعدين.</div>
+    </div>
+
+    <div class="quiz" data-item="q4">
+      <p class="q">س1: عايز تبني موقع زي المنصة دي.. ده اسمه إيه؟</p>
+      <div class="opts">
+        <button class="opt">تطوير الألعاب</button>
+        <button class="opt" data-correct="1">تطوير الويب</button>
+        <button class="opt">الأنظمة المدمجة</button>
+      </div>
+      <p class="fb"></p>
+    </div>
+    <div class="quiz" data-item="q5">
+      <p class="q">س2: اللغة الأشهر في مجال الذكاء الاصطناعي هي؟</p>
+      <div class="opts">
+        <button class="opt" data-correct="1">Python</button>
+        <button class="opt">HTML</button>
+        <button class="opt">CSS</button>
+      </div>
+      <p class="fb"></p>
+    </div>
+    <div class="quiz" data-item="q6">
+      <p class="q">س3: برمجة روبوت أو ساعة ذكية بتدخل تحت نوع إيه؟</p>
+      <div class="opts">
+        <button class="opt">تطوير الويب</button>
+        <button class="opt" data-correct="1">الأنظمة المدمجة</button>
+        <button class="opt">تطبيقات الموبايل</button>
+      </div>
+      <p class="fb"></p>
+    </div>
+  </section>
+
+  <!-- الدرس التالت -->
+  <section id="lesson3">
+    <div class="sec-head">
+      <div class="sec-num">3</div>
+      <h2>إزاي تبقى مبرمج محترف؟</h2>
+    </div>
+
+    <div class="card">
+      <div class="step">
+        <div class="step-n">1</div>
+        <div>
+          <h4>اتقن لغة واحدة الأول</h4>
+          <p>اختار لغة واحدة (JavaScript اختيار ممتاز للبداية) واعرف أساسياتها كويس جداً. اللي بيتنقل بين 5 لغات من غير ما يتقن واحدة، بيفضل مبتدئ في الخمسة.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n">2</div>
+        <div>
+          <h4>طبّق بمشاريع صغيرة</h4>
+          <p>القراءة لوحدها مش بتعلم. اعمل آلة حاسبة، قائمة مهام، لعبة بسيطة، موقع ليك زي ده. كل مشروع بيثبت معلومة أكتر من 10 دروس.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n">3</div>
+        <div>
+          <h4>اتعلم Git وGitHub</h4>
+          <p>ده اللي انت بتعمله بالظبط دلوقتي وانت بتنشر الموقع ده! Git بيحفظ نسخ كودك، وGitHub بيخزنه أونلاين وبيوريه للناس. كل شركة في الدنيا بتستخدمه.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n">4</div>
+        <div>
+          <h4>حل مشاكل كل يوم</h4>
+          <p>مواقع زي Codeforces وHackerRank وLeetCode فيها تمارين بتقوي تفكيرك البرمجي. 30 دقيقة يومياً أحسن من 7 ساعات مرة في الأسبوع.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n">5</div>
+        <div>
+          <h4>اقرأ كود غيرك</h4>
+          <p>افتح مشاريع مفتوحة المصدر على GitHub وشوف الناس المحترفة بتكتب إزاي. هتتعلم حيل وأسلوب كتابة مش هتلاقيهم في أي درس.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n">6</div>
+        <div>
+          <h4>ابني Portfolio</h4>
+          <p>جمع مشاريعك في مكان واحد (موقعك الشخصي). لما حد يسألك "بتعرف تعمل إيه؟"، تبعتله اللينك بدل ما تتكلم.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-n">7</div>
+        <div>
+          <h4>الصبر والاستمرارية</h4>
+          <p>كل مبرمج محترف عدى بمرحلة "أنا مش فاهم حاجة". الفرق بينه وبين اللي وقف؟ إنه كمّل. الغلط مش فشل، الغلط هو الطريقة اللي بنتعلم بيها.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="quiz" data-item="q7">
+      <p class="q">س1: أول خطوة في طريق الاحتراف؟</p>
+      <div class="opts">
+        <button class="opt">أتعلم 5 لغات مع بعض</button>
+        <button class="opt" data-correct="1">أتقن لغة واحدة كويس</button>
+        <button class="opt">أستنى الوحي ينزل</button>
+      </div>
+      <p class="fb"></p>
+    </div>
+    <div class="quiz" data-item="q8">
+      <p class="q">س2: GitHub بيستخدم في إيه؟</p>
+      <div class="opts">
+        <button class="opt">مونتاج الفيديو</button>
+        <button class="opt" data-correct="1">تخزين ومشاركة الكود</button>
+        <button class="opt">تصميم الصور</button>
+      </div>
+      <p class="fb"></p>
+    </div>
+    <div class="quiz" data-item="q9">
+      <p class="q">س3: إيه أحسن طريقة تتعلم بيها؟</p>
+      <div class="opts">
+        <button class="opt">القراءة بس من غير تطبيق</button>
+        <button class="opt" data-correct="1">التطبيق على مشاريع صغيرة</button>
+        <button class="opt">حفظ الأكواد عن ظهر قلب</button>
+      </div>
+      <p class="fb"></p>
+    </div>
+  </section>
+
+  <!-- التمارين -->
+  <section id="exercises">
+    <div class="sec-head">
+      <div class="sec-num">4</div>
+      <h2>تمارين الكود، ورّيني شطارتك</h2>
+    </div>
+
+    <div class="card">
+      <p>هنا هتكتب كود JavaScript بجد، والموقع هيشغّله ويصححه على طول. لو الكود صح هيقولك <b style="color:var(--green)">مبروك يا أحسن مبرمج</b>، ولو غلط.. استحمِل شوية هزار 😄. اكتب الكود في المربع ودوس "شغّل الكود".</p>
+    </div>
+
+    <div class="exercise" data-item="ex1" data-fn="sum">
+      <h3>تمرين 1: آلة الجمع</h3>
+      <p>اكتب دالة اسمها <code class="inline">sum</code> بتاخد رقمين وترجع مجموعهم.</p>
+      <div class="tests-show">
+        <div class="tline"><span class="tcode">sum(2, 3)</span> ← لازم ترجع <b>5</b></div>
+        <div class="tline"><span class="tcode">sum(10, 20)</span> ← لازم ترجع <b>30</b></div>
+        <div class="tline"><span class="tcode">sum(-1, 1)</span> ← لازم ترجع <b>0</b></div>
+      </div>
+      <textarea spellcheck="false" placeholder="function sum(a, b) {
+  return a + b;
+}"></textarea>
+      <p class="hint">تلميح: استخدم <code class="inline">function sum(a, b)</code> وجواه <code class="inline">return</code></p>
+      <button class="run">شغّل الكود ▶</button>
+      <p class="fb"></p>
+    </div>
+
+    <div class="exercise" data-item="ex2" data-fn="isEven">
+      <h3>تمرين 2: زوجي ولا فردي؟</h3>
+      <p>اكتب دالة اسمها <code class="inline">isEven</code> بتاخد رقم وترجع <code class="inline">true</code> لو الرقم زوجي، و<code class="inline">false</code> لو فردي.</p>
+      <div class="tests-show">
+        <div class="tline"><span class="tcode">isEven(4)</span> ← لازم ترجع <b>true</b></div>
+        <div class="tline"><span class="tcode">isEven(7)</span> ← لازم ترجع <b>false</b></div>
+        <div class="tline"><span class="tcode">isEven(0)</span> ← لازم ترجع <b>true</b></div>
+      </div>
+      <textarea spellcheck="false" placeholder="function isEven(n) {
+  return n % 2 === 0;
+}"></textarea>
+      <p class="hint">تلميح: باقي القسمة <code class="inline">n % 2</code> بيساوي صفر لو الرقم زوجي</p>
+      <button class="run">شغّل الكود ▶</button>
+      <p class="fb"></p>
+    </div>
+
+    <div class="exercise" data-item="ex3" data-fn="biggest">
+      <h3>تمرين 3: الأكبر يكسب</h3>
+      <p>اكتب دالة اسمها <code class="inline">biggest</code> بتاخد رقمين وترجع الأكبر فيهم.</p>
+      <div class="tests-show">
+        <div class="tline"><span class="tcode">biggest(5, 9)</span> ← لازم ترجع <b>9</b></div>
+        <div class="tline"><span class="tcode">biggest(12, 3)</span> ← لازم ترجع <b>12</b></div>
+        <div class="tline"><span class="tcode">biggest(7, 7)</span> ← لازم ترجع <b>7</b></div>
+      </div>
+      <textarea spellcheck="false" placeholder="function biggest(a, b) {
+  if (a > b) {
+    return a;
+  }
+  return b;
+}"></textarea>
+      <p class="hint">تلميح: استخدم <code class="inline">if</code> وقارن بين الرقمين</p>
+      <button class="run">شغّل الكود ▶</button>
+      <p class="fb"></p>
+    </div>
+  </section>
+
+  <div id="finish">
+    <h2>🏆 خلصت الكورس كله!</h2>
+    <p>حليت كل الاختبارات وكل التمارين. مبروك يا أحسن مبرمج.<br>المكسيكي الجاحد فخور بيك 😎🔥</p>
+  </div>
+
+</main>
+
+<footer>
+  اتعمل بـ ❤️ وكوباية شاي • <b>كورس برمجة</b> • تأليف <b>المكسيكي الجاحد</b>
+</footer>
+
+<script>
+// ---------- رسائل التصحيح ----------
+var WIN_MESSAGE = "🎉 مبروك يا أحسن مبرمج!";
+var ROASTS = [
+  "غلط يا بطل 😅 جرب تاني، إنت أقرب مما تفتكر",
+  "لأ يا معلم، ركّز شوية وحاول من جديد 💪",
+  "الكود بيعاندك النهاردة 😄 راجع الدرس وارجع",
+  "قربت.. بس لسه لأ 🔥 محاولة تانية وهتجيبها",
+  "أعظم المبرمجين غلطوا مليون مرة قبلك.. كمّل 😎"
+];
+
+function randomRoast() {
+  return ROASTS[Math.floor(Math.random() * ROASTS.length)];
+}
+
+// ---------- حالات الاختبار لكل تمرين ----------
+var EXERCISE_TESTS = {
+  ex1: [
+    { args: [2, 3], expect: 5 },
+    { args: [10, 20], expect: 30 },
+    { args: [-1, 1], expect: 0 }
+  ],
+  ex2: [
+    { args: [4], expect: true },
+    { args: [7], expect: false },
+    { args: [0], expect: true }
+  ],
+  ex3: [
+    { args: [5, 9], expect: 9 },
+    { args: [12, 3], expect: 12 },
+    { args: [7, 7], expect: 7 }
+  ]
+};
+
+// ---------- مصحح الكود (دالة نقية عشان سهلة الاختبار) ----------
+function gradeCode(userCode, fnName, tests) {
+  if (!userCode || !userCode.trim()) {
+    return { pass: false, kind: "empty" };
+  }
+  var fn;
+  try {
+    fn = new Function(
+      userCode + "\n;return (typeof " + fnName + "==='function') ? " + fnName + " : null;"
+    )();
+  } catch (e) {
+    return { pass: false, kind: "syntax", error: String(e) };
+  }
+  if (typeof fn !== "function") {
+    return { pass: false, kind: "nofn" };
+  }
+  for (var i = 0; i < tests.length; i++) {
+    var t = tests[i];
+    var got;
+    try {
+      got = fn.apply(null, t.args);
+    } catch (e) {
+      return { pass: false, kind: "runtime", error: String(e) };
+    }
+    if (JSON.stringify(got) !== JSON.stringify(t.expect)) {
+      return { pass: false, kind: "wrong", args: t.args, expect: t.expect, got: got };
+    }
+  }
+  return { pass: true };
+}
+
+// ---------- التعامل مع الصفحة ----------
+if (typeof document !== "undefined") {
+  var TOTAL = 12;
+  var done = {};
+  try {
+    done = JSON.parse(localStorage.getItem("kb_progress") || "{}");
+  } catch (e) { done = {}; }
+
+  function updateProgress() {
+    var count = Object.keys(done).length;
+    var bar = document.getElementById("progressBar");
+    var label = document.getElementById("progressLabel");
+    if (bar) bar.style.width = (count / TOTAL * 100) + "%";
+    if (label) label.textContent = count + " من " + TOTAL;
+    if (count >= TOTAL) {
+      var f = document.getElementById("finish");
+      if (f) f.style.display = "block";
+    }
+  }
+
+  function markDone(key) {
+    if (!done[key]) {
+      done[key] = true;
+      try { localStorage.setItem("kb_progress", JSON.stringify(done)); } catch (e) {}
+    }
+    updateProgress();
+  }
+
+  // الاختبارات
+  var quizzes = document.querySelectorAll(".quiz");
+  for (var qi = 0; qi < quizzes.length; qi++) {
+    (function (quiz) {
+      var key = quiz.getAttribute("data-item");
+      var fb = quiz.querySelector(".fb");
+      var opts = quiz.querySelectorAll(".opt");
+      for (var oi = 0; oi < opts.length; oi++) {
+        (function (opt) {
+          opt.addEventListener("click", function () {
+            if (done[key]) return;
+            if (opt.getAttribute("data-correct") === "1") {
+              opt.classList.add("ok");
+              for (var j = 0; j < opts.length; j++) opts[j].disabled = true;
+              fb.textContent = WIN_MESSAGE;
+              fb.className = "fb win";
+              markDone(key);
+            } else {
+              opt.classList.add("bad");
+              opt.disabled = true;
+              fb.textContent = randomRoast();
+              fb.className = "fb roast";
+            }
+          });
+        })(opts[oi]);
+      }
+    })(quizzes[qi]);
+  }
+
+  // التمارين
+  var exercises = document.querySelectorAll(".exercise");
+  for (var ei = 0; ei < exercises.length; ei++) {
+    (function (ex) {
+      var key = ex.getAttribute("data-item");
+      var fnName = ex.getAttribute("data-fn");
+      var area = ex.querySelector("textarea");
+      var btn = ex.querySelector(".run");
+      var fb = ex.querySelector(".fb");
+      btn.addEventListener("click", function () {
+        var result = gradeCode(area.value, fnName, EXERCISE_TESTS[key]);
+        if (result.pass) {
+          fb.textContent = WIN_MESSAGE + " الكود شغال وكل الحالات عدّت ✅";
+          fb.className = "fb win";
+          markDone(key);
+        } else if (result.kind === "empty") {
+          fb.textContent = "اكتب كود الأول يا نجم ✍️";
+          fb.className = "fb roast";
+        } else if (result.kind === "syntax") {
+          fb.textContent = randomRoast() + "، فيه خطأ في الكتابة نفسها: " + result.error;
+          fb.className = "fb roast";
+        } else if (result.kind === "nofn") {
+          fb.textContent = randomRoast() + "، مفيش دالة بالاسم المطلوب (" + fnName + ")";
+          fb.className = "fb roast";
+        } else if (result.kind === "runtime") {
+          fb.textContent = randomRoast() + "، الكود ضرب وهو بيشتغل: " + result.error;
+          fb.className = "fb roast";
+        } else {
+          fb.textContent = randomRoast() +
+            "، جربت " + fnName + "(" + result.args.join(", ") + ") " +
+            "المفروض ترجع " + JSON.stringify(result.expect) +
+            " بس كودك رجّع " + JSON.stringify(result.got);
+          fb.className = "fb roast";
+        }
+      });
+    })(exercises[ei]);
+  }
+
+  updateProgress();
+}
+</script>
+
+</body>
+</html>
