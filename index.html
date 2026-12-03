@@ -239,13 +239,15 @@
     <nav>
       <a href="#lesson1">المقدمة</a>
       <a href="#lesson2">الأساسيات</a>
-      <a href="#lesson3">المصفوفات</a>
-      <a href="#lesson4">الدوال</a>
-      <a href="#lesson5">أنواع البرمجة</a>
-      <a href="#lesson6">الاحتراف</a>
+      <a href="#lesson3">الشروط</a>
+      <a href="#lesson4">الحلقات</a>
+      <a href="#lesson5">المصفوفات</a>
+      <a href="#lesson6">الدوال</a>
+      <a href="#lesson7">الأنواع</a>
+      <a href="#lesson8">الاحتراف</a>
       <a href="#exercises">التمارين</a>
     </nav>
-    <div class="progress-label" id="progressLabel">0 من 17</div>
+    <div class="progress-label" id="progressLabel">0 من 25</div>
     <div class="progress-wrap"><div class="progress" id="progressBar"></div></div>
   </div>
 </header>
@@ -296,11 +298,13 @@
       <h3>ترتيب الكورس</h3>
       <ul>
         <li>1. المقدمة دي</li>
-        <li>2. أساسيات البرمجة: متغيرات وشروط وحلقات</li>
-        <li>3. المصفوفات (Arrays)</li>
-        <li>4. الدوال (Functions)</li>
-        <li>5. أنواع البرمجة</li>
-        <li>6. طريق الاحتراف ثم التمارين</li>
+        <li>2. أساسيات البرمجة: المتغيرات وأنواع البيانات</li>
+        <li>3. الشروط (if / else)</li>
+        <li>4. الحلقات (Loops)</li>
+        <li>5. المصفوفات (Arrays)</li>
+        <li>6. الدوال (Functions)</li>
+        <li>7. أنواع البرمجة</li>
+        <li>8. طريق الاحتراف ثم التمارين</li>
       </ul>
       <p>اللغات التانية زي Python هتيجي بعد ما تثبّت الأساسيات، لأن الأفكار واحدة في كل اللغات.</p>
     </div>
@@ -372,6 +376,7 @@ if (score &gt;= 50) {
 } else {
   console.log("ساقط ❌");
 }</pre>
+      <p style="margin-top:10px;color:var(--muted)">دي فكرة سريعة بس. الشروط ليها درس كامل بعد كده.</p>
     </div>
 
     <div class="card">
@@ -381,6 +386,7 @@ if (score &gt;= 50) {
 for (let i = 1; i &lt;= 5; i++) {
   console.log(i);
 }</pre>
+      <p style="margin-top:10px;color:var(--muted)">وبرضه الحلقات ليها درس كامل لوحدها.</p>
     </div>
 
     <div class="quiz" data-item="q1">
@@ -402,10 +408,200 @@ for (let i = 1; i &lt;= 5; i++) {
       <p class="fb"></p>
     </div>
   </section>
-  <!-- المصفوفات -->
+
+  <!-- الشروط -->
   <section id="lesson3">
     <div class="sec-head">
       <div class="sec-num">3</div>
+      <h2>الشروط (if / else)</h2>
+    </div>
+
+    <div class="card">
+      <h3>ليه محتاجين الشروط؟</h3>
+      <p>البرنامج من غير شروط بيمشي في سكة واحدة وبس. الشروط بتخليه ياخد قرار: لو الحاجة كذا اعمل كذا، ولو مش كذا اعمل حاجة تانية. أي تطبيق بتستخدمه فيه شروط: لو الباسورد صح ادخل، لو الرصيد كفاية اشتري، لو العمر فوق 18 سجّل.</p>
+    </div>
+
+    <div class="card">
+      <h3>أبسط شكل: if</h3>
+      <p>الكلمة <code class="inline">if</code> معناها "لو". بتحط بين القوسين شرط، ولو الشرط اتحقق بينفّذ اللي بين الأقواس العريضة.</p>
+      <pre class="code">let age = 20;
+
+if (age &gt;= 18) {
+  console.log("تقدر تسجّل");
+}</pre>
+      <div class="tip"><b>مهم:</b> اللي بين <code class="inline">{ }</code> بيتنفّذ بس لو الشرط طلع <code class="inline">true</code>. لو طلع <code class="inline">false</code> البرنامج بيتخطاه ويكمّل عادي.</div>
+    </div>
+
+    <div class="card">
+      <h3>if / else: لو ماحصلش، يبقى</h3>
+      <pre class="code">let score = 40;
+
+if (score &gt;= 50) {
+  console.log("ناجح ✅");
+} else {
+  console.log("ساقط ❌");
+}</pre>
+      <p><code class="inline">else</code> معناها "غير كده": بتتنفّذ لما الشرط يطلع غلط. يعني واحد من الفرعين لازم يشتغل، مش الاتنين.</p>
+    </div>
+
+    <div class="card">
+      <h3>else if: أكتر من احتمال</h3>
+      <p>لو عندك أكتر من قرار، بتسلسلهم بـ <code class="inline">else if</code>. البرنامج بيجرّب من فوق لتحت، وأول شرط يتحقق بيشتغل ويقف.</p>
+      <pre class="code">let grade = 80;
+
+if (grade &gt;= 90) {
+  console.log("امتياز");
+} else if (grade &gt;= 75) {
+  console.log("جيد جداً");
+} else if (grade &gt;= 50) {
+  console.log("ناجح");
+} else {
+  console.log("راسب");
+}
+// النتيجة: جيد جداً</pre>
+      <div class="tip"><b>خد بالك:</b> الترتيب مهم. لو بدأت بأصغر شرط، الأكبر مش هيوصل له أبداً.</div>
+    </div>
+
+    <div class="card">
+      <h3>علامات المقارنة</h3>
+      <ul>
+        <li><code class="inline">&gt;</code> أكبر من، و<code class="inline">&lt;</code> أصغر من</li>
+        <li><code class="inline">&gt;=</code> أكبر من أو يساوي، و<code class="inline">&lt;=</code> أصغر من أو يساوي</li>
+        <li><code class="inline">===</code> يساوي بالظبط، و<code class="inline">!==</code> مش يساوي</li>
+      </ul>
+      <div class="tip"><b>أشهر غلطة:</b> <code class="inline">=</code> لوحدها معناها "خزّن قيمة"، و<code class="inline">===</code> معناها "هل القيمتين متساويتين؟". في الشرط استخدم <code class="inline">===</code>.</div>
+    </div>
+
+    <div class="card">
+      <h3>شرطين مع بعض: &amp;&amp; و ||</h3>
+      <pre class="code">let age = 20;
+let hasTicket = true;
+
+// &amp;&amp; يعني "و": الاتنين لازم يتحققوا
+if (age &gt;= 18 &amp;&amp; hasTicket) {
+  console.log("ادخل");
+}
+
+// || يعني "أو": واحد بس يكفي
+if (age &lt; 12 || age &gt; 60) {
+  console.log("تذكرة مخفّضة");
+}</pre>
+    </div>
+
+    <div class="quiz" data-item="q20">
+      <p class="q">س1: في كود الدرجات، لو <code class="inline">grade = 40</code> إيه اللي هيطبع؟</p>
+      <div class="opts">
+        <button class="opt">ناجح</button>
+        <button class="opt" data-correct="1">راسب</button>
+        <button class="opt">مفيش حاجة خالص</button>
+      </div>
+      <p class="fb"></p>
+    </div>
+    <div class="quiz" data-item="q21">
+      <p class="q">س2: إيه الفرق بين <code class="inline">=</code> و<code class="inline">===</code>؟</p>
+      <div class="opts">
+        <button class="opt">مفيش فرق، الاتنين نفس الحاجة</button>
+        <button class="opt" data-correct="1">= بتخزّن قيمة، و=== بتقارن بين قيمتين</button>
+        <button class="opt">= للمقارنة، و=== للطباعة</button>
+      </div>
+      <p class="fb"></p>
+    </div>
+    <div class="quiz" data-item="q22">
+      <p class="q">س3: في الشرط <code class="inline">age &gt;= 18 &amp;&amp; hasTicket</code>، الـ <code class="inline">&amp;&amp;</code> معناها إيه؟</p>
+      <div class="opts">
+        <button class="opt">أو، واحد بس يكفي</button>
+        <button class="opt" data-correct="1">و، الاتنين لازم يتحققوا</button>
+        <button class="opt">لا، عكس الشرط</button>
+      </div>
+      <p class="fb"></p>
+    </div>
+  </section>
+
+  <!-- الحلقات -->
+  <section id="lesson4">
+    <div class="sec-head">
+      <div class="sec-num">4</div>
+      <h2>الحلقات (Loops)</h2>
+    </div>
+
+    <div class="card">
+      <h3>ليه الحلقات؟</h3>
+      <p>تخيّل عايز تطبع الأرقام من 1 لـ 100. مش معقول تكتب 100 سطر <code class="inline">console.log</code>. الحلقة بتعمل التكرار ده لوحدها: بتكتب السطر مرة واحدة والكمبيوتر بيعيده.</p>
+    </div>
+
+    <div class="card">
+      <h3>حلقة for</h3>
+      <p>أشهر حلقة، وبتستخدم لما تعرف عدد التكرارات. جواها 3 أجزاء بين القوسين:</p>
+      <ul>
+        <li><b>البداية:</b> <code class="inline">let i = 1</code> — منين نبدأ</li>
+        <li><b>الشرط:</b> <code class="inline">i &lt;= 5</code> — تفضل تلف طول ما ده صح</li>
+        <li><b>الزيادة:</b> <code class="inline">i++</code> — بتزوّد العداد بعد كل لفة</li>
+      </ul>
+      <pre class="code">for (let i = 1; i &lt;= 5; i++) {
+  console.log(i);
+}
+// بيطبع: <span dir="ltr">1, 2, 3, 4, 5</span></pre>
+      <div class="tip"><b>i++</b> معناها "زوّد i واحد". ولو نسيتها الحلقة مش هتوقف أبداً (حلقة لا نهائية) والمتصفح هيهنج.</div>
+    </div>
+
+    <div class="card">
+      <h3>العداد بيبدأ من صفر</h3>
+      <p>في البرمجة العدّ من الصفر عادة، وده هيبقى مهم في درس المصفوفات الجاي:</p>
+      <pre class="code">// 5 لفات: من 0 لـ 4
+for (let i = 0; i &lt; 5; i++) {
+  console.log(i);
+}
+// بيطبع: <span dir="ltr">0, 1, 2, 3, 4</span></pre>
+    </div>
+
+    <div class="card">
+      <h3>حلقة while</h3>
+      <p><code class="inline">while</code> معناها "طول ما". بتستخدمها لما مش عارف عدد التكرارات مقدماً:</p>
+      <pre class="code">let count = 3;
+
+while (count &gt; 0) {
+  console.log(count);
+  count--;   // لازم تقلّل، وإلا الحلقة متوقفش
+}
+console.log("انطلق! 🚀");</pre>
+    </div>
+
+    <div class="card">
+      <h3>الجمع بحلقة</h3>
+      <p>من أشهر استخدامات الحلقات: تجمع أو تعدّ. الفكرة إنك بتفتح متغير قبل الحلقة وتزوّد عليه جواها.</p>
+      <pre class="code">let total = 0;
+
+for (let i = 1; i &lt;= 5; i++) {
+  total = total + i;
+}
+
+console.log(total); // 15</pre>
+      <div class="tip"><b>فكر فيها:</b> <span dir="ltr">1+2+3+4+5 = 15</span>. الحلقة عملت الحسبة دي في 3 سطور بس.</div>
+    </div>
+
+    <div class="quiz" data-item="q23">
+      <p class="q">س1: الحلقة <code class="inline">for (let i = 0; i &lt; 3; i++)</code> هتشتغل كام مرة؟</p>
+      <div class="opts">
+        <button class="opt">2</button>
+        <button class="opt" data-correct="1">3</button>
+        <button class="opt">4</button>
+      </div>
+      <p class="fb"></p>
+    </div>
+    <div class="quiz" data-item="q24">
+      <p class="q">س2: لو نسيت <code class="inline">i++</code> جوه حلقة for، إيه اللي يحصل؟</p>
+      <div class="opts">
+        <button class="opt">الحلقة مش هتشتغل خالص</button>
+        <button class="opt" data-correct="1">حلقة لا نهائية والمتصفح هيهنج</button>
+        <button class="opt">هتشتغل مرة واحدة وخلاص</button>
+      </div>
+      <p class="fb"></p>
+    </div>
+  </section>
+  <!-- المصفوفات -->
+  <section id="lesson5">
+    <div class="sec-head">
+      <div class="sec-num">5</div>
       <h2>المصفوفات (Arrays)</h2>
     </div>
 
@@ -460,9 +656,9 @@ for (let i = 0; i &lt; fruits.length; i++) {
   </section>
 
   <!-- الدرس الأول -->
-  <section id="lesson4">
+  <section id="lesson6">
     <div class="sec-head">
-      <div class="sec-num">4</div>
+      <div class="sec-num">6</div>
       <h2>الدوال (Functions)</h2>
     </div>
 
@@ -490,9 +686,9 @@ console.log(greet("بطل"));
   </section>
 
   <!-- الدرس التاني -->
-  <section id="lesson5">
+  <section id="lesson7">
     <div class="sec-head">
-      <div class="sec-num">5</div>
+      <div class="sec-num">7</div>
       <h2>أنواع البرمجة</h2>
     </div>
 
@@ -567,9 +763,9 @@ console.log(greet("بطل"));
   </section>
 
   <!-- الدرس التالت -->
-  <section id="lesson6">
+  <section id="lesson8">
     <div class="sec-head">
-      <div class="sec-num">6</div>
+      <div class="sec-num">8</div>
       <h2>إزاي تبقى مبرمج محترف؟</h2>
     </div>
 
@@ -657,7 +853,7 @@ console.log(greet("بطل"));
   <!-- التمارين -->
   <section id="exercises">
     <div class="sec-head">
-      <div class="sec-num">7</div>
+      <div class="sec-num">9</div>
       <h2>تمارين الكود، ورّيني شطارتك</h2>
     </div>
 
@@ -730,6 +926,70 @@ console.log(greet("بطل"));
       <button class="run">شغّل الكود ▶</button>
       <p class="fb"></p>
     </div>
+
+    <div class="exercise" data-item="ex5" data-fn="grade">
+      <h3>تمرين 5: تقدير الدرجات</h3>
+      <p>اكتب دالة اسمها <code class="inline">grade</code> بتاخد الدرجة وترجع التقدير: <code class="inline">"A"</code> لو 90 أو أكتر، <code class="inline">"B"</code> لو 75 أو أكتر، <code class="inline">"C"</code> لو 50 أو أكتر، وغير كده <code class="inline">"F"</code>.</p>
+      <div class="tests-show">
+        <div class="tline"><span class="tcode">grade(95)</span> ← لازم ترجع <b>"A"</b></div>
+        <div class="tline"><span class="tcode">grade(80)</span> ← لازم ترجع <b>"B"</b></div>
+        <div class="tline"><span class="tcode">grade(60)</span> ← لازم ترجع <b>"C"</b></div>
+        <div class="tline"><span class="tcode">grade(30)</span> ← لازم ترجع <b>"F"</b></div>
+      </div>
+      <textarea spellcheck="false" placeholder="function grade(score) {
+  if (score &gt;= 90) {
+    return &quot;A&quot;;
+  } else if (score &gt;= 75) {
+    return &quot;B&quot;;
+  } else if (score &gt;= 50) {
+    return &quot;C&quot;;
+  }
+  return &quot;F&quot;;
+}"></textarea>
+      <p class="hint">تلميح: استخدم <code class="inline">if</code> و<code class="inline">else if</code> بالترتيب من الأكبر للأصغر</p>
+      <button class="run">شغّل الكود ▶</button>
+      <p class="fb"></p>
+    </div>
+
+    <div class="exercise" data-item="ex6" data-fn="sumTo">
+      <h3>تمرين 6: اجمع من 1 لحد الرقم</h3>
+      <p>اكتب دالة اسمها <code class="inline">sumTo</code> بتاخد رقم <code class="inline">n</code> وترجع مجموع الأرقام من 1 لحد <code class="inline">n</code> باستخدام حلقة.</p>
+      <div class="tests-show">
+        <div class="tline"><span class="tcode">sumTo(5)</span> ← لازم ترجع <b>15</b></div>
+        <div class="tline"><span class="tcode">sumTo(1)</span> ← لازم ترجع <b>1</b></div>
+        <div class="tline"><span class="tcode">sumTo(10)</span> ← لازم ترجع <b>55</b></div>
+      </div>
+      <textarea spellcheck="false" placeholder="function sumTo(n) {
+  let total = 0;
+  for (let i = 1; i &lt;= n; i++) {
+    total = total + i;
+  }
+  return total;
+}"></textarea>
+      <p class="hint">تلميح: افتح <code class="inline">let total = 0</code> قبل الحلقة وزوّد عليه <code class="inline">i</code> جواها</p>
+      <button class="run">شغّل الكود ▶</button>
+      <p class="fb"></p>
+    </div>
+
+    <div class="exercise" data-item="ex7" data-fn="countDown">
+      <h3>تمرين 7: العد التنازلي</h3>
+      <p>اكتب دالة اسمها <code class="inline">countDown</code> بتاخد رقم <code class="inline">n</code> وترجع مصفوفة فيها الأرقام من <code class="inline">n</code> لحد 1 بالترتيب.</p>
+      <div class="tests-show">
+        <div class="tline"><span class="tcode">countDown(3)</span> ← لازم ترجع <b>[3, 2, 1]</b></div>
+        <div class="tline"><span class="tcode">countDown(1)</span> ← لازم ترجع <b>[1]</b></div>
+        <div class="tline"><span class="tcode">countDown(5)</span> ← لازم ترجع <b>[5, 4, 3, 2, 1]</b></div>
+      </div>
+      <textarea spellcheck="false" placeholder="function countDown(n) {
+  let list = [];
+  for (let i = n; i &gt;= 1; i--) {
+    list.push(i);
+  }
+  return list;
+}"></textarea>
+      <p class="hint">تلميح: ابدأ من <code class="inline">n</code> وانزل بـ <code class="inline">i--</code>، وضيف كل رقم بـ <code class="inline">push</code></p>
+      <button class="run">شغّل الكود ▶</button>
+      <p class="fb"></p>
+    </div>
   </section>
 
   <div id="finish">
@@ -779,6 +1039,22 @@ var EXERCISE_TESTS = {
     { args: [5, 9], expect: 9 },
     { args: [12, 3], expect: 12 },
     { args: [7, 7], expect: 7 }
+  ],
+  ex5: [
+    { args: [95], expect: "A" },
+    { args: [80], expect: "B" },
+    { args: [60], expect: "C" },
+    { args: [30], expect: "F" }
+  ],
+  ex6: [
+    { args: [5], expect: 15 },
+    { args: [1], expect: 1 },
+    { args: [10], expect: 55 }
+  ],
+  ex7: [
+    { args: [3], expect: [3, 2, 1] },
+    { args: [1], expect: [1] },
+    { args: [5], expect: [5, 4, 3, 2, 1] }
   ]
 };
 
@@ -815,7 +1091,7 @@ function gradeCode(userCode, fnName, tests) {
 
 // ---------- التعامل مع الصفحة ----------
 if (typeof document !== "undefined") {
-  var TOTAL = 17;
+  var TOTAL = 25;
   var done = {};
   try {
     done = JSON.parse(localStorage.getItem("kb_progress") || "{}");
@@ -914,3 +1190,4 @@ if (typeof document !== "undefined") {
 
 </body>
 </html>
+
